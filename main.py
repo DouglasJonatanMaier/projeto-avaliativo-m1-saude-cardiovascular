@@ -1,5 +1,6 @@
 
 from pipeline_limpeza.leitor import LeitorDados
+from pipeline_limpeza.inspecao import InspecaoDados
 
 
 class PipelineLimpeza:
@@ -13,12 +14,12 @@ class PipelineLimpeza:
             caminho_arquivo: Caminho do dataset original.
         """
         self.leitor = LeitorDados(caminho_arquivo)
-
+    
     def executar(self):
-        """Executa a etapa inicial de leitura dos dados."""
+        """Executa a etapa inicial de leitura e inspeção dos dados."""
 
         print("Iniciando pipeline de saúde cardiovascular...")
-
+    # leitura dos dados.
         dados = self.leitor.carregar_dados()
 
         print("\nDados carregados com sucesso!")
@@ -31,6 +32,22 @@ class PipelineLimpeza:
 
         print("\nColunas do dataset:")
         print(dados.columns.tolist())
+    
+    # Inspeção dos dados.
+        inspecao = InspecaoDados(dados)
+
+        inspecao.informacoes_gerais()
+        inspecao.estatisticas_descritivas()
+        inspecao.valores_ausentes()
+        inspecao.registros_duplicados()
+        inspecao.analisar_variavel_alvo()
+        inspecao.valores_distintos()
+        inspecao.valores_invalidos()
+        inspecao.limites_numericos()
+        inspecao.analisar_identificadores()
+        inspecao.analisar_bmi()
+        print("\nInspeção dos dados concluída!")
+
 
 
 if __name__ == "__main__":
