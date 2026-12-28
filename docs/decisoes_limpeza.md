@@ -1,0 +1,128 @@
+# Decisões de limpeza dos dados
+
+## 1. Objetivo
+
+Este documento apresenta os problemas identificados durante a análise exploratória do dataset de saúde cardiovascular, bem como as estratégias propostas para o tratamento dos dados e suas justificativas.
+
+## 2. Características do dataset original
+
+- Quantidade de registros: 254.880.
+- Quantidade de colunas: 23.
+- Variável alvo: HeartDiseaseorAttack.
+- Fonte de referência para interpretação: dicionário de dados fornecido na atividade.
+
+## 3. Valores ausentes
+
+Durante a inspeção, foram identificados 8.038 valores ausentes, distribuídos em três colunas:
+
+| Coluna | Quantidade | Percentual |
+|---|---:|---:|
+| BMI | 5.025 | 1,97% |
+| MentHlth | 804 | 0,32% |
+| PhysHlth | 2.209 | 0,87% |
+
+**Decisão proposta:** preencher os valores ausentes utilizando a mediana de cada coluna, calculada exclusivamente no conjunto de treinamento.
+
+**Justificativa:** preservar os registros e reduzir a influência dos valores extremos sobre o preenchimento.
+
+## 4. Registros duplicados
+
+Foram identificadas 1.200 duplicatas completas excedentes, representando aproximadamente 0,47% dos registros originais.
+
+**Decisão:** remover as duplicatas completas, mantendo a primeira ocorrência.
+
+**Justificativa:** evitar a redundância de informações e reduzir o risco de registros idênticos aparecerem nos conjuntos de treino e teste.
+
+## 5. Valores categóricos inválidos
+
+### 5.1 HighBP
+
+A coluna representa o relato de pressão arterial alta, sendo permitidos os valores 0 e 1.
+
+Foram identificadas 652 ocorrências do valor inválido 9.
+
+**Decisão proposta:** transformar os valores inválidos em valores ausentes e realizar o preenchimento pela moda do conjunto de treinamento.
+
+**Justificativa:** manter os valores dentro das categorias previstas pelo dicionário de dados.
+
+### 5.2 Age
+
+A coluna representa faixas etárias codificadas de 1 a 13.
+
+Foram identificadas 402 ocorrências do valor inválido 99.
+
+**Decisão proposta:** transformar os valores inválidos em valores ausentes e realizar o preenchimento pela moda do conjunto de treinamento.
+
+**Justificativa:** o valor 99 não pertence às categorias previstas pelo dicionário de dados. A coluna não representa idade em anos.
+
+## 6. Valores inválidos e extremos de BMI
+
+A análise do índice de massa corporal apresentou os seguintes resultados:
+
+- Valor mínimo: -5.
+- Valor máximo: 160.
+- Mediana original: 27.
+- Valores menores ou iguais a zero: 201.
+- Valores superiores a 100: 505.
+
+**Decisão:** transformar os valores menores ou iguais a zero em valores ausentes, pois são incompatíveis com a definição do IMC.
+
+Os valores superiores a 100 serão considerados suspeitos e investigados antes da definição do tratamento definitivo.
+
+**Justificativa:** nem todo valor extremo representa um erro. O dicionário de dados não estabelece um limite superior para o BMI.
+
+## 7. Identificador didático
+
+A coluna id_registro_didatico apresentou 1.200 identificadores repetidos.
+
+**Decisão proposta:** verificar a unicidade dos identificadores após a remoção das duplicatas e retirar essa coluna dos dados destinados à análise preditiva.
+
+**Justificativa:** o identificador não representa diretamente uma característica de saúde e pode introduzir relações artificiais na modelagem.
+
+## 8. Desbalanceamento da variável alvo
+
+| Classe | Quantidade | Percentual |
+|---|---:|---:|
+| 0 — Não | 230.861 | 90,57% |
+| 1 — Sim | 24.019 | 9,43% |
+
+**Decisão:** utilizar divisão estratificada dos dados, com 80% para treinamento e 20% para teste.
+
+**Justificativa:** preservar aproximadamente a proporção das classes nos dois conjuntos.
+
+## 9. Prevenção de vazamento de dados
+
+A remoção de duplicatas e a identificação de valores inválidos com base no dicionário serão realizadas antes da divisão dos dados.
+
+As estatísticas utilizadas para preenchimento, como mediana e moda, serão calculadas somente no conjunto de treinamento e aplicadas aos conjuntos de treino e teste.
+
+Essa estratégia busca evitar que informações do conjunto de teste influenciem o processamento dos dados de treinamento.
+
+## 10. Visualização exploratória
+
+Foram desenvolvidos quatro gráficos utilizando a biblioteca Matplotlib:
+
+- Distribuição da variável alvo.
+- Quantidade de valores ausentes por coluna.
+- Histograma do BMI.
+- Boxplot do BMI.
+
+Os gráficos foram armazenados no diretório saidas/graficos e representam os dados antes da limpeza.
+
+## 11. Validação após a limpeza
+
+Após a implementação dos tratamentos, serão verificadas:
+
+- Quantidade final de registros e colunas.
+- Ausência de valores nulos.
+- Ausência de duplicatas completas.
+- Validade das categorias.
+- Tratamento dos valores inválidos de BMI.
+- Distribuição da variável alvo.
+- Proporção dos conjuntos de treinamento e teste.
+
+## 12. Considerações finais
+
+As decisões foram fundamentadas na análise exploratória e no dicionário de dados fornecido na atividade.
+
+As estratégias propostas serão implementadas na pipeline orientada a objetos e avaliadas após sua execução. Os resultados finais serão registrados posteriormente neste documento.
