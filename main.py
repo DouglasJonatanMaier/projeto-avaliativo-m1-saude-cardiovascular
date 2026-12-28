@@ -46,6 +46,7 @@ class PipelineLimpeza:
         inspecao.limites_numericos()
         inspecao.analisar_identificadores()
         inspecao.analisar_bmi()
+        inspecao.gerar_graficos()
         print("\nInspeção dos dados concluída!")
 
 
