@@ -126,3 +126,52 @@ Após a implementação dos tratamentos, serão verificadas:
 As decisões foram fundamentadas na análise exploratória e no dicionário de dados fornecido na atividade.
 
 As estratégias propostas serão implementadas na pipeline orientada a objetos e avaliadas após sua execução. Os resultados finais serão registrados posteriormente neste documento.
+
+## 13. Resultados da limpeza inicial
+
+Após a implementação da classe LimpezaDados, foram obtidos os seguintes resultados:
+
+| Indicador | Antes | Depois |
+|---|---:|---:|
+| Quantidade de registros | 254.880 | 253.680 |
+| Quantidade de colunas | 23 | 22 |
+| Identificadores repetidos | 1.200 | 0 |
+| Valores ausentes | 8.038 | 9.250 |
+| Valores de BMI superiores a 100 | 505 | 500 |
+
+### 13.1 Valores ausentes após a limpeza inicial
+
+| Coluna | Quantidade |
+|---|---:|
+| BMI | 5.200 |
+| MentHlth | 800 |
+| PhysHlth | 2.200 |
+| HighBP | 650 |
+| Age | 400 |
+| Total | 9.250 |
+
+O aumento da quantidade de valores ausentes ocorreu devido à conversão dos valores inválidos em NaN.
+
+O preenchimento será realizado após a divisão dos dados, utilizando exclusivamente as estatísticas calculadas no conjunto de treinamento.
+
+### 13.2 Registros com características idênticas
+
+Após a remoção do identificador didático e o tratamento dos valores inválidos, foram identificadas 22.834 ocorrências excedentes de linhas com características idênticas.
+
+Optou-se por preservar esses registros, pois indivíduos diferentes podem apresentar as mesmas características categóricas e indicadores de saúde.
+
+A exclusão desses registros sem evidências de duplicação real poderia alterar a representatividade do dataset.
+
+### 13.3 Valores extremos de BMI
+
+Após a remoção das duplicatas, permaneceram 500 registros com BMI superior a 100.
+
+Optou-se por preservar esses valores nesta versão da pipeline, pois o dicionário de dados não estabelece um limite superior para essa variável.
+
+Esses valores serão considerados uma limitação da qualidade dos dados e poderão ser investigados em melhorias futuras.
+
+### 13.4 Conclusão da limpeza inicial
+
+A limpeza inicial foi concluída com a remoção das duplicatas completas, conversão de valores inválidos em valores ausentes e retirada do identificador didático.
+
+A próxima etapa consiste na divisão estratificada dos dados em treinamento e teste, seguida pelo preenchimento dos valores ausentes, evitando o vazamento de dados.

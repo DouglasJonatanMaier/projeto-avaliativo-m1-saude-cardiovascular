@@ -1,6 +1,7 @@
 
 from pipeline_limpeza.leitor import LeitorDados
 from pipeline_limpeza.inspecao import InspecaoDados
+from pipeline_limpeza.limpeza import LimpezaDados
 
 
 class PipelineLimpeza:
@@ -48,6 +49,10 @@ class PipelineLimpeza:
         inspecao.analisar_bmi()
         inspecao.gerar_graficos()
         print("\nInspeção dos dados concluída!")
+
+    # Limpeza dos dados.
+        limpeza = LimpezaDados(dados)
+        dados_limpos = limpeza.executar_limpeza()
 
 
 
