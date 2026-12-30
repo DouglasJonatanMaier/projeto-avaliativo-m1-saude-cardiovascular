@@ -126,3 +126,139 @@ Após a implementação dos tratamentos, serão verificadas:
 As decisões foram fundamentadas na análise exploratória e no dicionário de dados fornecido na atividade.
 
 As estratégias propostas serão implementadas na pipeline orientada a objetos e avaliadas após sua execução. Os resultados finais serão registrados posteriormente neste documento.
+
+## 13. Resultados da limpeza inicial
+
+Após a implementação da classe LimpezaDados, foram obtidos os seguintes resultados:
+
+| Indicador | Antes | Depois |
+|---|---:|---:|
+| Quantidade de registros | 254.880 | 253.680 |
+| Quantidade de colunas | 23 | 22 |
+| Identificadores repetidos | 1.200 | 0 |
+| Valores ausentes | 8.038 | 9.250 |
+| Valores de BMI superiores a 100 | 505 | 500 |
+
+### 13.1 Valores ausentes após a limpeza inicial
+
+| Coluna | Quantidade |
+|---|---:|
+| BMI | 5.200 |
+| MentHlth | 800 |
+| PhysHlth | 2.200 |
+| HighBP | 650 |
+| Age | 400 |
+| Total | 9.250 |
+
+O aumento da quantidade de valores ausentes ocorreu devido à conversão dos valores inválidos em NaN.
+
+O preenchimento será realizado após a divisão dos dados, utilizando exclusivamente as estatísticas calculadas no conjunto de treinamento.
+
+### 13.2 Registros com características idênticas
+
+Após a remoção do identificador didático e o tratamento dos valores inválidos, foram identificadas 22.834 ocorrências excedentes de linhas com características idênticas.
+
+Optou-se por preservar esses registros, pois indivíduos diferentes podem apresentar as mesmas características categóricas e indicadores de saúde.
+
+A exclusão desses registros sem evidências de duplicação real poderia alterar a representatividade do dataset.
+
+### 13.3 Valores extremos de BMI
+
+Após a remoção das duplicatas, permaneceram 500 registros com BMI superior a 100.
+
+Optou-se por preservar esses valores nesta versão da pipeline, pois o dicionário de dados não estabelece um limite superior para essa variável.
+
+Esses valores serão considerados uma limitação da qualidade dos dados e poderão ser investigados em melhorias futuras.
+
+### 13.4 Conclusão da limpeza inicial
+
+A limpeza inicial foi concluída com a remoção das duplicatas completas, conversão de valores inválidos em valores ausentes e retirada do identificador didático.
+
+A próxima etapa consiste na divisão estratificada dos dados em treinamento e teste, seguida pelo preenchimento dos valores ausentes, evitando o vazamento de dados.
+
+## 14. Divisão estratificada dos dados
+
+Após a limpeza inicial, o dataset apresentou 253.680 registros e 22 colunas.
+
+A divisão dos dados foi implementada na classe DivisaoDados, utilizando a função train_test_split da biblioteca Scikit-learn.
+
+### 14.1 Parâmetros utilizados
+
+- test_size=0.20: destina 20% dos registros ao conjunto de teste.
+- random_state=42: garante a reprodutibilidade da divisão nas mesmas condições de execução.
+- stratify: utiliza a variável alvo HeartDiseaseorAttack para preservar a proporção das classes.
+
+### 14.2 Resultados da divisão
+
+| Conjunto | Registros | Colunas | Percentual |
+|---|---:|---:|---:|
+| Treinamento | 202.944 | 22 | 80% |
+| Teste | 50.736 | 22 | 20% |
+| Total | 253.680 | 22 | 100% |
+
+Nenhum registro foi perdido durante a divisão.
+
+### 14.3 Distribuição da variável alvo
+
+| Classe | Treinamento | Teste |
+|---|---:|---:|
+| 0 — Não | 90,581638% | 90,580653% |
+| 1 — Sim | 9,418362% | 9,419347% |
+
+A divisão estratificada preservou aproximadamente a mesma proporção das classes nos conjuntos de treinamento e teste.
+
+### 14.4 Justificativa metodológica
+
+A estratificação foi utilizada devido ao desbalanceamento da variável alvo, evitando diferenças relevantes na distribuição das classes entre os conjuntos.
+
+A divisão foi realizada antes do preenchimento dos valores ausentes, com o objetivo de evitar o vazamento de dados decorrente do cálculo das estatísticas de preenchimento.
+
+Os registros com identificadores originalmente distintos e características idênticas foram preservados. A possível similaridade entre registros de treinamento e teste permanece como uma limitação metodológica.
+
+### 14.5 Próxima etapa
+
+Calcular a mediana das colunas numéricas e a moda das colunas categóricas exclusivamente no conjunto de treinamento.
+
+Os valores calculados serão utilizados para preencher os dados ausentes nos conjuntos de treinamento e teste.
+
+## 15. Preenchimento dos valores ausentes
+
+### 15.1 Revisão da estratégia de preenchimento
+
+Inicialmente, foi testado o preenchimento dos valores ausentes das variáveis MentHlth e PhysHlth utilizando a moda.
+
+Devido à preocupação com o aumento da concentração de valores iguais a zero, optou-se por testar também a mediana.
+
+Após a comparação das duas medidas estatísticas no conjunto de treinamento, verificou-se que ambas apresentaram o valor zero para as duas variáveis.
+
+Apesar de os resultados serem iguais, decidiu-se manter a mediana por se tratar de uma medida de tendência central adequada para variáveis numéricas e menos sensível a valores extremos.
+
+### 15.2 Estratégias adotadas e resultados
+
+| Variável | Estratégia | Valor utilizado |
+|---|---|---:|
+| BMI | Mediana | 27 |
+| MentHlth | Mediana | 0 |
+| PhysHlth | Mediana | 0 |
+| HighBP | Moda | 0 |
+| Age | Moda | 9 |
+
+As medidas estatísticas foram calculadas exclusivamente no conjunto de treinamento e aplicadas aos dois conjuntos, evitando o vazamento de dados nessa etapa.
+
+### 15.3 Resultados do preenchimento
+
+| Conjunto | Ausentes antes | Ausentes depois |
+|---|---:|---:|
+| Treinamento | 7368 | 0 |
+| Teste | 1882 | 0 |
+| Total | 9250 | 0 |
+
+Todos os valores ausentes foram preenchidos com sucesso.
+
+### 15.4 Limitações da estratégia
+
+Embora a mediana tenha sido escolhida para MentHlth e PhysHlth, verificou-se que sua utilização produz o mesmo resultado que a moda nessas variáveis.
+
+Portanto, permanece a limitação relacionada ao aumento da concentração de valores iguais a zero e à possível redução da variabilidade dos dados.
+
+Como melhoria futura, poderão ser avaliadas outras técnicas de preenchimento que considerem as relações entre as variáveis do dataset.

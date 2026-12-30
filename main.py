@@ -1,6 +1,8 @@
 
 from pipeline_limpeza.leitor import LeitorDados
 from pipeline_limpeza.inspecao import InspecaoDados
+from pipeline_limpeza.limpeza import LimpezaDados, PreencherDados
+from pipeline_limpeza.divisao import DivisaoDados
 
 
 class PipelineLimpeza:
@@ -49,6 +51,13 @@ class PipelineLimpeza:
         inspecao.gerar_graficos()
         print("\nInspeção dos dados concluída!")
 
+    # Limpeza dos dados.
+        limpeza = LimpezaDados(dados)
+        dados_limpos = limpeza.executar_limpeza()
+        divisao = DivisaoDados(dados_limpos)
+        treino, teste = divisao.executar_divisao()
+        preencher = PreencherDados(treino, teste)
+        treino_limpo, teste_limpo = preencher.executar_preenchimento()
 
 
 if __name__ == "__main__":
