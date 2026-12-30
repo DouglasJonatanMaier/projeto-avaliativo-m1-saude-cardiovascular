@@ -175,3 +175,48 @@ Esses valores serão considerados uma limitação da qualidade dos dados e poder
 A limpeza inicial foi concluída com a remoção das duplicatas completas, conversão de valores inválidos em valores ausentes e retirada do identificador didático.
 
 A próxima etapa consiste na divisão estratificada dos dados em treinamento e teste, seguida pelo preenchimento dos valores ausentes, evitando o vazamento de dados.
+
+## 14. Divisão estratificada dos dados
+
+Após a limpeza inicial, o dataset apresentou 253.680 registros e 22 colunas.
+
+A divisão dos dados foi implementada na classe DivisaoDados, utilizando a função train_test_split da biblioteca Scikit-learn.
+
+### 14.1 Parâmetros utilizados
+
+- test_size=0.20: destina 20% dos registros ao conjunto de teste.
+- random_state=42: garante a reprodutibilidade da divisão nas mesmas condições de execução.
+- stratify: utiliza a variável alvo HeartDiseaseorAttack para preservar a proporção das classes.
+
+### 14.2 Resultados da divisão
+
+| Conjunto | Registros | Colunas | Percentual |
+|---|---:|---:|---:|
+| Treinamento | 202.944 | 22 | 80% |
+| Teste | 50.736 | 22 | 20% |
+| Total | 253.680 | 22 | 100% |
+
+Nenhum registro foi perdido durante a divisão.
+
+### 14.3 Distribuição da variável alvo
+
+| Classe | Treinamento | Teste |
+|---|---:|---:|
+| 0 — Não | 90,581638% | 90,580653% |
+| 1 — Sim | 9,418362% | 9,419347% |
+
+A divisão estratificada preservou aproximadamente a mesma proporção das classes nos conjuntos de treinamento e teste.
+
+### 14.4 Justificativa metodológica
+
+A estratificação foi utilizada devido ao desbalanceamento da variável alvo, evitando diferenças relevantes na distribuição das classes entre os conjuntos.
+
+A divisão foi realizada antes do preenchimento dos valores ausentes, com o objetivo de evitar o vazamento de dados decorrente do cálculo das estatísticas de preenchimento.
+
+Os registros com identificadores originalmente distintos e características idênticas foram preservados. A possível similaridade entre registros de treinamento e teste permanece como uma limitação metodológica.
+
+### 14.5 Próxima etapa
+
+Calcular a mediana das colunas numéricas e a moda das colunas categóricas exclusivamente no conjunto de treinamento.
+
+Os valores calculados serão utilizados para preencher os dados ausentes nos conjuntos de treinamento e teste.
