@@ -220,3 +220,45 @@ Os registros com identificadores originalmente distintos e características idê
 Calcular a mediana das colunas numéricas e a moda das colunas categóricas exclusivamente no conjunto de treinamento.
 
 Os valores calculados serão utilizados para preencher os dados ausentes nos conjuntos de treinamento e teste.
+
+## 15. Preenchimento dos valores ausentes
+
+### 15.1 Revisão da estratégia de preenchimento
+
+Inicialmente, foi testado o preenchimento dos valores ausentes das variáveis MentHlth e PhysHlth utilizando a moda.
+
+Devido à preocupação com o aumento da concentração de valores iguais a zero, optou-se por testar também a mediana.
+
+Após a comparação das duas medidas estatísticas no conjunto de treinamento, verificou-se que ambas apresentaram o valor zero para as duas variáveis.
+
+Apesar de os resultados serem iguais, decidiu-se manter a mediana por se tratar de uma medida de tendência central adequada para variáveis numéricas e menos sensível a valores extremos.
+
+### 15.2 Estratégias adotadas e resultados
+
+| Variável | Estratégia | Valor utilizado |
+|---|---|---:|
+| BMI | Mediana | 27 |
+| MentHlth | Mediana | 0 |
+| PhysHlth | Mediana | 0 |
+| HighBP | Moda | 0 |
+| Age | Moda | 9 |
+
+As medidas estatísticas foram calculadas exclusivamente no conjunto de treinamento e aplicadas aos dois conjuntos, evitando o vazamento de dados nessa etapa.
+
+### 15.3 Resultados do preenchimento
+
+| Conjunto | Ausentes antes | Ausentes depois |
+|---|---:|---:|
+| Treinamento | 7368 | 0 |
+| Teste | 1882 | 0 |
+| Total | 9250 | 0 |
+
+Todos os valores ausentes foram preenchidos com sucesso.
+
+### 15.4 Limitações da estratégia
+
+Embora a mediana tenha sido escolhida para MentHlth e PhysHlth, verificou-se que sua utilização produz o mesmo resultado que a moda nessas variáveis.
+
+Portanto, permanece a limitação relacionada ao aumento da concentração de valores iguais a zero e à possível redução da variabilidade dos dados.
+
+Como melhoria futura, poderão ser avaliadas outras técnicas de preenchimento que considerem as relações entre as variáveis do dataset.

@@ -109,5 +109,95 @@ class LimpezaDados:
 
         return self.dados
 
+class PreencherDados:
+    """Responsável pelo preenchimento dos valores ausentes."""
+
+    def __init__(self, treino, teste):
+        """Recebe os DataFrames de treinamento e teste."""
+
+        self.treino = treino.copy()
+
+        self.teste = teste.copy()
+
+        self.colunas_mediana = ["BMI", "MentHlth", "PhysHlth"]
+
+        self.colunas_moda = ["HighBP", "Age"]
+
+    def preencher_mediana(self):
+        """Preenche os valores ausentes com medianas do treino."""
+
+        print("\n--- Preenchimento pela mediana ---")
+
+        for coluna in self.colunas_mediana:
+            mediana = self.treino[coluna].median()
+            self.treino[coluna] = self.treino[coluna].fillna(mediana)
+            self.teste[coluna] = self.teste[coluna].fillna(mediana)
+            print(coluna, "- Mediana:", mediana)
+
+    def preencher_moda(self):
+        """Preenche os valores ausentes com modas do treino."""
+
+        print("\n--- Preenchimento pela moda ---")
+
+        for coluna in self.colunas_moda:
+            moda = self.treino[coluna].mode()[0]
+            self.treino[coluna] = self.treino[coluna].fillna(moda)
+            self.teste[coluna] = self.teste[coluna].fillna(moda)
+            print(coluna, "- Moda:", moda)
+
+    def verificar_ausentes(self):
+        """Verifica se ainda existem valores ausentes."""
+
+        ausentes_treino = self.treino.isnull().sum().sum()
+
+        ausentes_teste = self.teste.isnull().sum().sum()
+
+        print("\n--- Verificação dos valores ausentes ---")
+
+        print("Valores ausentes no treino:", ausentes_treino)
+
+        print("Valores ausentes no teste:", ausentes_teste)
+
+        if ausentes_treino == 0 and ausentes_teste == 0:
+            print("Todos os valores ausentes foram tratados!")
+        else:
+            raise ValueError("Ainda existem valores ausentes.")
+
+    
+    def executar_preenchimento(self):
+        """Coordena o preenchimento dos valores ausentes e retorna os dados."""
+
+        print("\n--- Treino: Comparação entre mediana e moda ---")
+
+        for coluna in ["MentHlth", "PhysHlth"]:
+
+            print("\nColuna:", coluna)
+
+            print("Mediana:", self.treino[coluna].median())
+
+            print("Moda:", self.treino[coluna].mode()[0])
+
+            print(self.treino[coluna].value_counts().head())
+
+        print("\nIniciando preenchimento dos valores ausentes...")
+
+        print("Ausentes no treino antes:",
+              self.treino.isnull().sum().sum())
+
+        print("Ausentes no teste antes:",
+              self.teste.isnull().sum().sum())
+
+        self.preencher_mediana()
+
+        self.preencher_moda()
+
+        self.verificar_ausentes()
+
+        print("\nPreenchimento dos dados concluído!")
+
+        return self.treino, self.teste
+
+
+
 
         
