@@ -3,6 +3,7 @@ from pipeline_limpeza.leitor import LeitorDados
 from pipeline_limpeza.inspecao import InspecaoDados
 from pipeline_limpeza.limpeza import LimpezaDados, PreencherDados
 from pipeline_limpeza.divisao import DivisaoDados
+from pipeline_limpeza.exportacao import ValidacaoDados
 
 
 class PipelineLimpeza:
@@ -58,6 +59,10 @@ class PipelineLimpeza:
         treino, teste = divisao.executar_divisao()
         preencher = PreencherDados(treino, teste)
         treino_limpo, teste_limpo = preencher.executar_preenchimento()
+        preenchimento = PreencherDados(treino, teste)
+        treino_limpo, teste_limpo = preenchimento.executar_preenchimento()
+        validacao = ValidacaoDados(treino_limpo, teste_limpo)
+        validacao.executar_validacao()
 
 
 if __name__ == "__main__":

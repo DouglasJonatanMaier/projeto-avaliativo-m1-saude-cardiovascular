@@ -262,3 +262,36 @@ Embora a mediana tenha sido escolhida para MentHlth e PhysHlth, verificou-se que
 Portanto, permanece a limitação relacionada ao aumento da concentração de valores iguais a zero e à possível redução da variabilidade dos dados.
 
 Como melhoria futura, poderão ser avaliadas outras técnicas de preenchimento que considerem as relações entre as variáveis do dataset.
+
+## 16. Validação final dos dados
+
+Após as etapas de limpeza, divisão estratificada e preenchimento dos valores ausentes, foi implementada uma classe responsável pela validação final dos dados, localizada no arquivo `exportacao.py`.
+
+### 16.1 Resultados da validação
+
+| Verificação | Resultado |
+|---|---|
+| Registros de treinamento | 202944 |
+| Registros de teste | 50736 |
+| Total de registros | 253680 |
+| Colunas por conjunto | 22 |
+| Valores ausentes | 0 |
+| Valores inválidos conforme as regras verificadas | 0 |
+| Índices compartilhados | 0 |
+
+### 16.2 Validação da distribuição da variável-alvo
+
+| Classe | Treinamento (%) | Teste (%) |
+|---|---:|---:|
+| 0 | 90,581638 | 90,580653 |
+| 1 | 9,418362 | 9,419347 |
+
+A diferença entre as proporções foi de aproximadamente 0,000985 ponto percentual, permanecendo abaixo da tolerância estabelecida de 0,1 ponto percentual.
+
+### 16.3 Conclusão e limitações
+
+Todas as verificações implementadas foram concluídas com sucesso, permitindo prosseguir para a etapa de exportação dos dados processados.
+
+A ausência de índices compartilhados confirma a separação dos registros pelos índices originais, mas não garante a ausência de registros com características idênticas entre os conjuntos.
+
+Foram mantidas as decisões metodológicas estabelecidas nas etapas anteriores de limpeza.
