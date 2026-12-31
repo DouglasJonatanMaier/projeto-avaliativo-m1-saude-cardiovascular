@@ -310,3 +310,31 @@ Os resultados obtidos foram:
 - Valores ausentes: 0.
 
 Dessa forma, foi confirmada a leitura correta dos arquivos exportados e a preservação das dimensões esperadas.
+
+## 18. Registro de execução da pipeline (logs)
+
+Foi implementado um sistema de logs utilizando a biblioteca nativa `logging` do Python, com o objetivo de acompanhar a execução da pipeline e facilitar a identificação de possíveis erros.
+
+Os registros são armazenados no arquivo `logs/pipeline.log`, contendo a data, o horário, o nível de registro e a descrição de cada etapa.
+
+### 18.1 Informações registradas
+
+- Início e término da execução.
+- Conclusão das etapas de leitura, inspeção e limpeza.
+- Dimensões dos dados processados.
+- Divisão dos conjuntos de treinamento e teste.
+- Quantidade de valores ausentes após o preenchimento.
+- Conclusão da validação final.
+- Exportação dos arquivos CSV.
+
+### 18.2 Decisões de implementação
+
+Foi utilizado o nível INFO para registrar os principais acontecimentos da pipeline.
+
+O arquivo foi configurado no modo de adição (`filemode="a"`), permitindo manter o histórico das execuções anteriores.
+
+A implementação também prevê o registro de possíveis exceções durante a execução.
+
+### 18.3 Resultados
+
+A execução da pipeline foi concluída com sucesso, confirmando a criação do arquivo de log e o registro das principais etapas do processamento.
