@@ -295,3 +295,18 @@ Todas as verificações implementadas foram concluídas com sucesso, permitindo 
 A ausência de índices compartilhados confirma a separação dos registros pelos índices originais, mas não garante a ausência de registros com características idênticas entre os conjuntos.
 
 Foram mantidas as decisões metodológicas estabelecidas nas etapas anteriores de limpeza.
+
+### 17.3 Validação dos arquivos exportados
+
+Após a exportação, os arquivos CSV foram novamente carregados utilizando o método `read_csv()` da biblioteca pandas.
+
+A verificação confirmou que as dimensões dos conjuntos de treinamento e teste foram preservadas e que nenhum valor ausente foi encontrado.
+
+Os resultados obtidos foram:
+
+- Treinamento: 202.944 registros e 22 colunas.
+- Teste: 50.736 registros e 22 colunas.
+- Total de registros: 253.680.
+- Valores ausentes: 0.
+
+Dessa forma, foi confirmada a leitura correta dos arquivos exportados e a preservação das dimensões esperadas.

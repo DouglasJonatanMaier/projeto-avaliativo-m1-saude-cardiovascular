@@ -1,3 +1,5 @@
+import os
+
 class ValidacaoDados:
     """Responsável pela validação final dos dados processados."""
 
@@ -134,3 +136,51 @@ class ValidacaoDados:
         self.validar_distribuicao()
 
         print("\nValidação final concluída com sucesso!")
+
+
+class ExportacaoDados:
+    """Responsável pela exportação dos dados processados."""
+
+    def __init__(self, treino, teste):
+        """Recebe os conjuntos de treinamento e teste."""
+
+        self.treino = treino
+        self.teste = teste
+
+        self.pasta_destino = "dados/processados"
+
+    def criar_pasta(self):
+        """Garante a existência da pasta de destino."""
+
+        os.makedirs(self.pasta_destino, exist_ok=True)
+
+    def exportar_treino(self):
+        """Exporta o conjunto de treinamento."""
+
+        caminho = self.pasta_destino + "/treino_limpo.csv"
+
+        self.treino.to_csv(caminho, index=False)
+
+        print("Treino exportado:", caminho)
+
+    def exportar_teste(self):
+        """Exporta o conjunto de teste."""
+
+        caminho = self.pasta_destino + "/teste_limpo.csv"
+
+        self.teste.to_csv(caminho, index=False)
+
+        print("Teste exportado:", caminho)
+
+    def executar_exportacao(self):
+        """Coordena a exportação dos dados processados."""
+
+        print("\n--- Exportação dos dados ---")
+
+        self.criar_pasta()
+
+        self.exportar_treino()
+
+        self.exportar_teste()
+
+        print("\nExportação concluída com sucesso!")
