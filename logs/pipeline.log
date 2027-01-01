@@ -12,3 +12,17 @@
 30/12/2026 23:13:38 - INFO - Validacao final concluida com sucesso
 30/12/2026 23:13:39 - INFO - Exportacao dos arquivos CSV concluida
 30/12/2026 23:13:39 - INFO - Execucao da pipeline finalizada com sucesso
+31/12/2026 21:50:31 - INFO - Inicio da execucao da pipeline
+31/12/2026 21:50:31 - INFO - Leitura dos dados concluida
+31/12/2026 21:50:33 - INFO - Inspecao dos dados concluida
+31/12/2026 21:50:33 - INFO - Limpeza inicial concluida
+31/12/2026 21:50:33 - INFO - Dimensoes dos dados limpos: (253680, 22)
+31/12/2026 21:50:33 - INFO - Divisao estratificada concluida
+31/12/2026 21:50:33 - INFO - Dimensoes do treino: (202944, 22)
+31/12/2026 21:50:33 - INFO - Dimensoes do teste: (50736, 22)
+31/12/2026 21:50:33 - INFO - Preenchimento dos valores ausentes concluido
+31/12/2026 21:50:33 - INFO - Ausentes no treino: 0
+31/12/2026 21:50:33 - INFO - Ausentes no teste: 0
+31/12/2026 21:50:33 - INFO - Validacao final concluida com sucesso
+31/12/2026 21:50:35 - INFO - Exportacao dos arquivos CSV concluida
+31/12/2026 21:50:35 - INFO - Execucao da pipeline finalizada com sucesso
