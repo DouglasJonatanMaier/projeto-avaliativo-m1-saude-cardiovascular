@@ -1,0 +1,71 @@
+30/12/2026 23:13:36 - INFO - Inicio da execucao da pipeline
+30/12/2026 23:13:36 - INFO - Leitura dos dados concluida
+30/12/2026 23:13:37 - INFO - Inspecao dos dados concluida
+30/12/2026 23:13:38 - INFO - Limpeza inicial concluida
+30/12/2026 23:13:38 - INFO - Dimensoes dos dados limpos: (253680, 22)
+30/12/2026 23:13:38 - INFO - Divisao estratificada concluida
+30/12/2026 23:13:38 - INFO - Dimensoes do treino: (202944, 22)
+30/12/2026 23:13:38 - INFO - Dimensoes do teste: (50736, 22)
+30/12/2026 23:13:38 - INFO - Preenchimento dos valores ausentes concluido
+30/12/2026 23:13:38 - INFO - Ausentes no treino: 0
+30/12/2026 23:13:38 - INFO - Ausentes no teste: 0
+30/12/2026 23:13:38 - INFO - Validacao final concluida com sucesso
+30/12/2026 23:13:39 - INFO - Exportacao dos arquivos CSV concluida
+30/12/2026 23:13:39 - INFO - Execucao da pipeline finalizada com sucesso
+31/12/2026 21:50:31 - INFO - Inicio da execucao da pipeline
+31/12/2026 21:50:31 - INFO - Leitura dos dados concluida
+31/12/2026 21:50:33 - INFO - Inspecao dos dados concluida
+31/12/2026 21:50:33 - INFO - Limpeza inicial concluida
+31/12/2026 21:50:33 - INFO - Dimensoes dos dados limpos: (253680, 22)
+31/12/2026 21:50:33 - INFO - Divisao estratificada concluida
+31/12/2026 21:50:33 - INFO - Dimensoes do treino: (202944, 22)
+31/12/2026 21:50:33 - INFO - Dimensoes do teste: (50736, 22)
+31/12/2026 21:50:33 - INFO - Preenchimento dos valores ausentes concluido
+31/12/2026 21:50:33 - INFO - Ausentes no treino: 0
+31/12/2026 21:50:33 - INFO - Ausentes no teste: 0
+31/12/2026 21:50:33 - INFO - Validacao final concluida com sucesso
+31/12/2026 21:50:35 - INFO - Exportacao dos arquivos CSV concluida
+31/12/2026 21:50:35 - INFO - Execucao da pipeline finalizada com sucesso
+31/12/2026 22:30:18 - INFO - Inicio da execucao da pipeline
+31/12/2026 22:30:18 - INFO - Arquivo de entrada: dados/brutos/Dataset_indicadores_cardiovasculares.csv
+31/12/2026 22:30:18 - INFO - Leitura dos dados concluida
+31/12/2026 22:30:18 - INFO - Dimensoes dos dados brutos: (254880, 23)
+31/12/2026 22:30:19 - INFO - Inspecao dos dados concluida
+31/12/2026 22:30:19 - INFO - Limpeza inicial concluida
+31/12/2026 22:30:19 - INFO - Dimensoes dos dados limpos: (253680, 22)
+31/12/2026 22:30:19 - INFO - Registros removidos: 1200
+31/12/2026 22:30:19 - WARNING - Valores de BMI superiores a 100 mantidos: 500
+31/12/2026 22:30:19 - INFO - Divisao estratificada concluida
+31/12/2026 22:30:19 - INFO - Dimensoes do treino: (202944, 22)
+31/12/2026 22:30:19 - INFO - Dimensoes do teste: (50736, 22)
+31/12/2026 22:30:19 - INFO - Preenchimento dos valores ausentes concluido
+31/12/2026 22:30:19 - INFO - Valores ausentes antes do preenchimento: 9250
+31/12/2026 22:30:19 - INFO - Preenchimento dos valores ausentes concluido
+31/12/2026 22:30:19 - INFO - Ausentes no treino: 0
+31/12/2026 22:30:19 - INFO - Ausentes no teste: 0
+31/12/2026 22:30:19 - INFO - Validacao final concluida com sucesso
+31/12/2026 22:30:21 - INFO - Exportacao dos arquivos CSV concluida
+31/12/2026 22:30:21 - INFO - Arquivo gerado: dados/processados/treino_limpo.csv
+31/12/2026 22:30:21 - INFO - Arquivo gerado: dados/processados/teste_limpo.csv
+31/12/2026 22:30:21 - INFO - Execucao da pipeline finalizada com sucesso
+31/12/2026 22:32:54 - INFO - Inicio da execucao da pipeline
+31/12/2026 22:32:54 - INFO - Arquivo de entrada: dados/brutos/Dataset_indicadores_cardiovasculares.csv
+31/12/2026 22:32:54 - INFO - Leitura dos dados concluida
+31/12/2026 22:32:54 - INFO - Dimensoes dos dados brutos: (254880, 23)
+31/12/2026 22:32:55 - INFO - Inspecao dos dados concluida
+31/12/2026 22:32:55 - INFO - Limpeza inicial concluida
+31/12/2026 22:32:55 - INFO - Dimensoes dos dados limpos: (253680, 22)
+31/12/2026 22:32:55 - INFO - Registros removidos: 1200
+31/12/2026 22:32:55 - WARNING - Valores de BMI superiores a 100 mantidos: 500
+31/12/2026 22:32:55 - INFO - Divisao estratificada concluida
+31/12/2026 22:32:55 - INFO - Dimensoes do treino: (202944, 22)
+31/12/2026 22:32:55 - INFO - Dimensoes do teste: (50736, 22)
+31/12/2026 22:32:55 - INFO - Valores ausentes antes do preenchimento: 9250
+31/12/2026 22:32:55 - INFO - Preenchimento dos valores ausentes concluido
+31/12/2026 22:32:55 - INFO - Ausentes no treino: 0
+31/12/2026 22:32:55 - INFO - Ausentes no teste: 0
+31/12/2026 22:32:55 - INFO - Validacao final concluida com sucesso
+31/12/2026 22:32:57 - INFO - Exportacao dos arquivos CSV concluida
+31/12/2026 22:32:57 - INFO - Arquivo gerado: dados/processados/treino_limpo.csv
+31/12/2026 22:32:57 - INFO - Arquivo gerado: dados/processados/teste_limpo.csv
+31/12/2026 22:32:57 - INFO - Execucao da pipeline finalizada com sucesso
