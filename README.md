@@ -101,6 +101,17 @@ pip install -r requirements.txt
 ```
 
 ## 6. Obtenção dos dados
+A base de dados tem origem na pesquisa Behavioral Risk
+Factor Surveillance System (BRFSS), de 2015, do CDC.
+
+Fonte original:
+https://www.cdc.gov/brfss/annual_data/annual_2015.html
+
+A versão didática utilizada foi disponibilizada
+pelo professor para a atividade avaliativa.
+
+Link para obtenção da base didática:
+https://drive.google.com/drive/folders/15bagiIt2SeZ_EyRaU-1euQY_719w97wc?usp=drive_link
 
 Obter o dataset disponibilizado para a atividade avaliativa e inserir o arquivo na pasta `dados/brutos/`, mantendo o seguinte nome:
 
@@ -253,3 +264,9 @@ Desenvolvimento de IA para Análise Preditiva
 Módulo 1 — Turma 05
 
 Projeto avaliativo — 2026.
+
+## 16. Uso de inteligência artificial
+
+Durante o desenvolvimento do projeto, foi utilizado o ChatGPT como ferramenta de apoio para a compreensão dos conceitos, organização das etapas, elaboração e revisão do código, resolução de erros, utilização do Git e GitHub e elaboração da documentação.
+
+As sugestões foram analisadas e testadas durante o desenvolvimento, considerando os conteúdos estudados no Módulo 1 e os requisitos da atividade avaliativa.
